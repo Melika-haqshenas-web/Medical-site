@@ -1,0 +1,49 @@
+
+.bg-gradient {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent), transparent 95%) 0%,
+    color-mix(in srgb, white, transparent 0%) 100%
+  );
+  padding-bottom: 80px;
+}
+
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: calc(24px * 0.5);
+  padding-right: calc(24px * 0.5);
+}
+
+
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px
+  }
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1320px
+  }
+
+}

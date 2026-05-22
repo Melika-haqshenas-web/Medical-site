@@ -1,0 +1,70 @@
+<div class="w-full flex flex-col lg:flex-row  pt-[60px] lg:pb-[60px]">
+  <div id="left-section" class="w-full lg:w-2/5 lg:pt-20 xl:pt-24 relative "
+  >
+    <div
+      class="flex justify-center lg:justify-end lg:items-start xl:items-end rotate-[-2deg] hover:rotate-0 hover:scale-[1.02] transition-transform duration-300"
+    >
+      <img ngSrc="heroSection.png" width="719" height="719" priority class="rounded-[30px] shadow" />
+    </div>
+    @if (showFloatingCards()) {
+      <app-floating-cards></app-floating-cards>
+    }
+  </div>
+  <div id="right-section"
+       class="w-full flex flex-col justify-center items-center lg:pl-12 lg:w-3/5 xl:items-start xl:pl-20 gap-6"
+  >
+    <span
+      class="uppercase bg-gradient px-5 py-2 rounded-3xl text-white font-default text-nowrap text-[14px] font-semibold tracking-[0.5px] text-center">
+      Trusted Healthcare provider
+    </span>
+    <h1 class="text-4xl lg:text-[56px] font-extrabold text-heading text-center lg:text-start">Excellence in Medical Care
+      Since
+      1985</h1>
+    <p class="text-lg lg:text-xl p-text-color font-default text-center lg:text-start">Mauris blandit aliquet elit, eget
+      tincidunt nibh pulvinar a.
+      Pellentesque in ipsum
+      id orci porta dapibus. Vivamus
+      magna justo, lacinia eget consectetur sed, convallis at tellus.</p>
+    <div
+      class="w-full gap-10 flex flex-col justify-center items-start lg:grid lg:grid-cols-2 xl:flex xl:flex-row xl:items-center xl:justify-start"
+    >
+      @for (item of heroStats; track item.id) {
+        <div class="row-flex gap-4" [ngClass]="isLaptop() && item.id === 3 ? 'col-span-2' : '' ">
+          <div class="bg-accent-soft p-[15px] rounded-[20px] h-full">
+            <svg class="text-primary" [lucideIcon]="item.icon"></svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-[28px] text-heading font-bold font-default"
+                  [ngClass]="{ 'text-[22px]' : isLaptop()}"
+            >
+              {{ item.title }}
+            </span>
+            <p class="text-[15px] text-nowrap font-medium text-muted font-default"
+               [ngClass]="{'text-[10px]' : isLaptop()}"
+            >
+              {{ item.description }}
+            </p>
+          </div>
+        </div>
+      }
+    </div>
+    <div id="buttonGroup" class="flex flex-col justify-center items-start lg:flex-row gap-6 w-full lg:w-fit">
+      <span class="bg-gradient text-white button row-flex font-default w-full lg:w-fit">Schedule Consultation</span>
+      <span
+        class="card-border row-flex button text-default font-semibold text-[16px] gap-2 font-default w-full lg:w-fit">
+        <svg class="text-default size-4" lucideCirclePlay></svg>
+        Watch Our Story
+      </span>
+    </div>
+    <div id="quick-actions"
+         class="flex flex-col justify-center items-start w-full gap-4 lg:flex-row lg:justify-start lg:items-center lg:gap-8">
+      @for (item of quickActions; track item.id) {
+        <div class="row-flex gap-3 font-default">
+          <svg class="text-primary size-5" [lucideIcon]="item.icon"></svg>
+          <p class="text-default font-medium font-default text-nowrap">{{ item.title }}</p>
+        </div>
+      }
+    </div>
+  </div>
+
+</div>

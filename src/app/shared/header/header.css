@@ -1,0 +1,9 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.scroll-header {
+  box-shadow: 0 0 18px var(--color-light-white);
+  background-color: white;
+}

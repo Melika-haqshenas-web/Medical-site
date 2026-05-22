@@ -1,0 +1,27 @@
+.bg-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--primary)),
+    color-mix(in srgb, hsl(var(--primary)), black 20%)
+  );
+}
+
+.p-text-color{
+  color: color-mix(in srgb, hsl(var(--text)), transparent 20%);
+}
+
+.card-border{
+  border: 2px solid color-mix(in srgb, var(--color-text), transparent 80%);
+}
+
+.button {
+  padding: 15px 30px 15px 30px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.shadow {
+  box-shadow: 0 30px 80px color-mix(in srgb, var(--color-accent), transparent 80%);
+}
+
+

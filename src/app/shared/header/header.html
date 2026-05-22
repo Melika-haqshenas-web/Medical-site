@@ -1,0 +1,39 @@
+<div class="fixed w-full top-0 left-0 py-4 px-3 lg:p-[15px] z-50 transition-all duration-300 flex justify-center items-center"
+     [ngClass]="{
+        'scroll-header': isScrolled(),
+        '': !isScrolled()
+  }"
+>
+  <div class=" flex w-full justify-between items-center container">
+    <a class="flex flex-row mr-auto xl:mr-0 " routerLink="/">
+      <h1 class="text-3xl font-bold text-foreground">Med<span class="text-primary">Nest</span></h1>
+    </a>
+    @if (isBigDesktop()) {
+      <ul class="flex flex-row">
+        @for (NavHeader of NavHeaders; track NavHeader.id) {
+          <li class="px-[15px] py-[18px]">
+            <a class="text-[16px] text-default transition-colors hover:text-primary"
+               [routerLink]="NavHeader.link"
+               routerLinkActive="!text-primary"
+               [routerLinkActiveOptions]="{ exact: true }">{{ NavHeader.name }}</a>
+          </li>
+        }
+      </ul>
+    }
+
+    <button class="bg-primary py-1.5 px-5 mr-[15px] xl:mr-0 xl:px-[26px] xl:py-2 text-primary-foreground rounded-sm">Appointment</button>
+    @if (!isBigDesktop()) {
+      <div class="cursor-pointer">
+        <svg
+          lucideMenu
+          class="text-black size-7">
+        </svg>
+      </div>
+
+
+    }
+  </div>
+
+
+
+</div>

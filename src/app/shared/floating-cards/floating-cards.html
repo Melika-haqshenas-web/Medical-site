@@ -1,0 +1,39 @@
+<div
+  [ngClass]="{
+    'flex flex-col justify-center items-start my-10 gap-4 w-full': !isDesktop()
+  }"
+>
+<div
+  class="animate-base bg-white floating-card rounded-[20px] p-6 backdrop-blur-[20px] "
+  [ngClass]="isDesktop()
+      ? 'animate-fadeDownToUp absolute top-32 -left-10'
+      : 'animate-fadeLeftToRight w-full'
+    ">
+  <div class="flex flex-row justify-start items-center lg:row-flex gap-4">
+    <div class="bg-accent-soft p-[15px] rounded-[20px] h-full">
+      <svg lucidePhone class="text-primary size-8" fill="currentColor" stroke="none"></svg>
+    </div>
+    <div class="flex flex-col items-start justify-center">
+      <p class="text-xs font-medium text-muted font-default">24/7 Emergency</p>
+      <p class="text-[18px] text-heading font-bold font-default">+1 (555) 911-2468</p>
+    </div>
+  </div>
+</div>
+<div
+  class="animate-base animate-delay-220 bg-white floating-card rounded-[20px] p-6 backdrop-blur-[20px]"
+  [ngClass]="isDesktop()
+      ? 'animate-fadeDownToUp absolute -right-8 bottom-9'
+      : 'animate-fadeLeftToRight w-full'
+    ">
+  <div class="row-flex gap-8">
+    <div class="column-flex">
+      <span class="uppercase text-[28px] font-default font-bold text-accent leading-none">25k+</span>
+      <p class="font-default text-[13px] text-muted font-medium">Patients Treated</p>
+    </div>
+    <div class="column-flex">
+      <span class="uppercase text-[28px] font-default font-bold text-accent leading-none">98%</span>
+      <p class="font-default text-[13px] text-muted font-medium">Satisfaction Rate</p>
+    </div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,13 @@
+.bg-text-h2 {
+  background: linear-gradient(
+    135deg,
+    var(--color-heading),
+    var(--color-accent)
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.p-text-color {
+  color: color-mix(in srgb, var(--color-text), transparent 25%);
+}

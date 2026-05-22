@@ -1,3 +1,177 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: 'FontNav';
+  src: url('/fonts/Poppins.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'FontDefault';
+  src: url('/fonts/Roboto.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'FontHeading';
+  src: url('/fonts/Ubuntu.woff2') format('woff2');
+}
+
+:root {
+  --primary: 184 90% 35%;
+  --primary-foreground: 0 0% 100%;
+  --foreground: 186 22% 16%;
+  --default: 187 8% 23%;
+  --heading: 187 22.5% 15.7%;
+  --text: 186 8.5% 23.1%;
+  --accent: 185 89.8% 34.5%;
+  --light-white: 0 0% 0%;
+}
+
+.dark {
+  --primary: 184 90% 42%;
+  --primary-foreground: 188 20% 8%;
+  --foreground: 180 20% 96%;
+  --heading: 187 22.5% 15.7%;
+  --text: 186 8.5% 23.1%;
+  --accent: 185 89.8% 34.5%;
+  --light-white: 0 0% 0%;
+}
+
+@theme {
+  --font-default: 'FontDefault', sans-serif;
+  --font-heading: 'FontHeading', sans-serif;
+  --font-nav: 'FontNav', sans-serif;
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-foreground: hsl(var(--foreground));
+  --color-default: hsl(var(--default));
+  --color-heading: hsl(var(--heading));
+  --color-text: hsl(var(--text));
+  --color-accent: hsl(var(--accent));
+  --color-light-white: hsl(var(--light-white) / 0.1);
+}
+
+
+@keyframes fadeDownToUp {
+  0% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+
+  1% {
+    visibility: visible;
+    opacity: 0;
+  }
+
+  100% {
+    visibility: visible;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes fadeLeftToRight {
+  0% {
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0);
+  }
+
+  1% {
+    visibility: visible;
+    opacity: 0;
+  }
+
+  100% {
+    visibility: visible;
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* =========================
+   Base Animation Class
+========================= */
+
+.animate-base {
+  visibility: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* =========================
+   Animations
+========================= */
+
+.animate-fadeDownToUp {
+  animation: fadeDownToUp 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fadeLeftToRight {
+  animation: fadeLeftToRight 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* =========================
+   Delays (stagger ready)
+========================= */
+
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+.animate-delay-400 { animation-delay: 400ms; }
+.animate-delay-500 { animation-delay: 500ms; }
+
+/* =========================
+   Reduce Motion (accessibility)
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-base {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+    will-change: auto;
+  }
+}
+
+
+/* =========================
+ Style Share
+ ========================= */
+.row-flex {
+  display:  flex;
+  flex-direction: row;
+  justify-content:center;
+  align-items:center;
+}
+
+.column-flex {
+  display:  flex;
+  flex-direction: column;
+  justify-content:center;
+  align-items:center;
+}
+
+.text-muted {
+  color: color-mix(in srgb, var(--color-text), transparent 40%);
+}
+
+.bg-accent-soft {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-accent), transparent 90%) 0%,
+    color-mix(in srgb, var(--color-accent), transparent 95%) 100%
+  );
+}
+
+.bg-surface-soft {
+  background: linear-gradient(
+    135deg,
+    white 0%,
+    color-mix(in srgb, white, var(--color-accent) 3%) 100%
+  );
+}
